@@ -1,0 +1,58 @@
+# Jarvis Configuration
+
+# --- Activation ---
+activation:
+  mode: "wake_word"       # Options: "wake_word" | "ptt"
+  timeout_seconds: 10
+
+wake_word:
+  phrase: "джарвіс"
+
+ptt:
+  hotkey: "ctrl+alt+space"
+
+# --- Speech-to-Text ---
+stt:
+  model_path: "model_uk"
+  sample_rate: 16000
+  block_size: 8000
+
+# --- NLU ---
+nlu:
+  embedding_model: "paraphrase-multilingual-MiniLM-L12-v2"
+  similarity_threshold: 0.55
+
+# --- LLM Fallback ---
+llm:
+  enabled: true
+  api_key: ""              # or set OPENAI_API_KEY env var
+  model: "gpt-3.5-turbo"
+  system_prompt: "Ти — розумний асистент. Відповідай коротко і українською."
+  timeout_seconds: 15
+
+# --- Audio Output ---
+audio:
+  mixer_frequency: 44100
+  mixer_buffer: 512
+  sounds_dir: "assets/sounds"
+
+# --- UI ---
+ui:
+  icon_path: "assets/icon.png"
+  show_console: true
+
+# --- Logging (simple) ---
+logging:
+  console_level: "INFO"
+  file_level: "DEBUG"
+  log_file: "logs/jarvis.log"   # overwritten on each startup
+
+# --- Commands ---
+commands:
+  registry:
+    "увімкни світло": "light_on"
+    "люмус": "light_on"
+    "вимкни світло": "light_off"
+    "нокс": "light_off"
+    "відкрий браузер": "browser_open"
+    "гугл": "browser_open"

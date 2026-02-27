@@ -1,0 +1,17 @@
+# Jarvis — Runtime Dependencies (SRS §5.1)
+vosk>=0.3.45
+sounddevice>=0.4.6
+sentence-transformers>=2.2.0
+torch>=2.0.0
+pygame-ce>=2.5.0
+pystray>=0.19.5
+Pillow>=10.0.0
+openai>=1.0.0
+keyboard>=0.13.5
+PyYAML>=6.0
+colorama>=0.4.6
+
+# Development Dependencies (SRS §5.2)
+pytest>=7.0.0
+pytest-mock>=3.10.0
+ruff>=0.1.0
